@@ -1,9 +1,8 @@
-﻿ 
- using System;
+﻿using System;
 
 class Program
 {
-    static void Main()
+    static void Main(string[] args)
     {
         // Question 1
         string name;
