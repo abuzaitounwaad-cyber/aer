@@ -5,27 +5,107 @@ class Program
     static void Main(string[] args)
     {
         // Question 1
-        string name;
+       
 
-        Console.Write("Enter your name: ");
-        name = Console.ReadLine();
+        string[] fruits = {
+            "Apple", "Banana", "Orange",
+            "Mango", "Grapes", "Strawberry"
+        };
 
-        Console.WriteLine("Your name is: " + name);
+        for (int i = 0; i < fruits.Length; i++)
+        {
+            Console.WriteLine("Index " + i + ": " + fruits[i]);
+        }
+
+        Console.WriteLine("Total number of fruits: " + fruits.Length);
 
 
         // Question 2
-        int age = 20;
-        double price = 15.5;
-        char grade = 'A';
-        bool isLoggedIn = true;
-        string Address = "Amman";
-        double temperature = 25.5;
+        Console.WriteLine("\nQuestion 2:");
 
-        Console.WriteLine("Age: " + age);
-        Console.WriteLine("Price: " + price);
-        Console.WriteLine("Grade: " + grade);
-        Console.WriteLine("Is Logged In: " + isLoggedIn);
-        Console.WriteLine("Address: " + Address);
-        Console.WriteLine("Temperature: " + temperature);
+        int[] numbers = new int[5];
+
+        Console.WriteLine("Enter 5 integers:");
+
+        for (int i = 0; i < numbers.Length; i++)
+        {
+            numbers[i] = Convert.ToInt32(Console.ReadLine());
+        }
+
+        Console.Write("Original array: ");
+
+        for (int i = 0; i < numbers.Length; i++)
+        {
+            Console.Write(numbers[i] + " ");
+        }
+
+        Array.Reverse(numbers);
+
+        Console.WriteLine();
+        Console.Write("Reversed array: ");
+
+        for (int i = 0; i < numbers.Length; i++)
+        {
+            Console.Write(numbers[i] + " ");
+        }
+
+
+        // Question 3
+  
+
+        string[] colors = {
+            "Red", "Blue", "Rose",
+            "Green", "red", "Yellow"
+        };
+
+        int count = 0;
+
+        for (int i = 0; i < colors.Length; i++)
+        {
+            if (colors[i].StartsWith("R", StringComparison.OrdinalIgnoreCase))
+            {
+                count++;
+            }
+        }
+
+        Console.WriteLine("Colors starting with R: " + count);
+
+
+        // Question 4
+        
+
+        int[] arr = new int[5];
+
+        Console.WriteLine("Enter 5 numbers:");
+
+        for (int i = 0; i < arr.Length; i++)
+        {
+            arr[i] = Convert.ToInt32(Console.ReadLine());
+        }
+
+        int sum = 0;
+
+        for (int i = 0; i < arr.Length; i++)
+        {
+            sum += arr[i];
+        }
+
+        Array.Sort(arr);
+
+        Console.WriteLine("Sum: " + sum);
+        Console.WriteLine("Min: " + arr[0]);
+        Console.WriteLine("Max: " + arr[arr.Length - 1]);
+
+        Console.Write("Sorted array: ");
+
+        for (int i = 0; i < arr.Length; i++)
+        {
+            Console.Write(arr[i] + " ");
+        }
+
+        double average = (double)sum / arr.Length;
+
+        Console.WriteLine();
+        Console.WriteLine("Average: " + average);
     }
 }
