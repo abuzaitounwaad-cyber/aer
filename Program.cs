@@ -1,111 +1,145 @@
 ﻿using System;
+using System.Collections.Generic;
 
 class Program
 {
     static void Main(string[] args)
     {
-        // Question 1
-       
+        // Part 1: Student Names (List + Strings)
 
-        string[] fruits = {
-            "Apple", "Banana", "Orange",
-            "Mango", "Grapes", "Strawberry"
-        };
+        List<string> students = new List<string>();
 
-        for (int i = 0; i < fruits.Length; i++)
+        for (int i = 0; i < 5; i++)
         {
-            Console.WriteLine("Index " + i + ": " + fruits[i]);
+            Console.Write("Enter student name: ");
+
+            string name = Console.ReadLine();
+
+            name = name.Trim();
+
+            name = name.ToUpper();
+
+            students.Add(name);
         }
 
-        Console.WriteLine("Total number of fruits: " + fruits.Length);
+        // Part 2: Search Student
 
+        Console.Write("Enter a name to search: ");
 
-        // Question 2
-        Console.WriteLine("\nQuestion 2:");
+        string searchName = Console.ReadLine();
 
-        int[] numbers = new int[5];
+        searchName = searchName.Trim().ToUpper();
 
-        Console.WriteLine("Enter 5 integers:");
-
-        for (int i = 0; i < numbers.Length; i++)
+        if (students.Contains(searchName))
         {
-            numbers[i] = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine("Student Found");
+        }
+        else
+        {
+            Console.WriteLine("Student Not Found");
         }
 
-        Console.Write("Original array: ");
+        // Part 3: Remove Student
 
-        for (int i = 0; i < numbers.Length; i++)
+        Console.Write("Enter a name to remove: ");
+
+        string removeName = Console.ReadLine();
+
+        removeName = removeName.Trim().ToUpper();
+
+        if (students.Contains(removeName))
         {
-            Console.Write(numbers[i] + " ");
+            students.Remove(removeName);
+
+            Console.WriteLine("Student Removed");
+        }
+        else
+        {
+            Console.WriteLine("Student Not Found");
         }
 
-        Array.Reverse(numbers);
+        // Part 4: Sorting
 
-        Console.WriteLine();
-        Console.Write("Reversed array: ");
+        students.Sort();
 
-        for (int i = 0; i < numbers.Length; i++)
+        Console.WriteLine("\nSorted Students:");
+
+        foreach (string student in students)
         {
-            Console.Write(numbers[i] + " ");
+            Console.WriteLine(student);
         }
 
+        // Part 5: Skills Processing (Split + Array)
 
-        // Question 3
-  
+        Console.WriteLine("\nEnter skills (comma separated):");
 
-        string[] colors = {
-            "Red", "Blue", "Rose",
-            "Green", "red", "Yellow"
-        };
+        string input = Console.ReadLine();
 
-        int count = 0;
+        string[] skills = input.Split(',');
 
-        for (int i = 0; i < colors.Length; i++)
+        Console.WriteLine("\nSkills:");
+
+        foreach (string skill in skills)
         {
-            if (colors[i].StartsWith("R", StringComparison.OrdinalIgnoreCase))
+            Console.WriteLine(skill.Trim());
+        }
+
+        // Part 6: Grades System (2D Array)
+
+        int[,] grades = new int[3, 3];
+
+        for (int i = 0; i < 3; i++)
+        {
+            for (int j = 0; j < 3; j++)
             {
-                count++;
+                Console.Write("Enter grade for student "
+                    + (i + 1) + ", subject " + (j + 1) + ": ");
+
+                grades[i, j] = int.Parse(Console.ReadLine());
             }
         }
 
-        Console.WriteLine("Colors starting with R: " + count);
+        Console.WriteLine("\nGrades Matrix:");
 
-
-        // Question 4
-        
-
-        int[] arr = new int[5];
-
-        Console.WriteLine("Enter 5 numbers:");
-
-        for (int i = 0; i < arr.Length; i++)
+        for (int i = 0; i < 3; i++)
         {
-            arr[i] = Convert.ToInt32(Console.ReadLine());
+            for (int j = 0; j < 3; j++)
+            {
+                Console.Write(grades[i, j] + "\t");
+            }
+
+            Console.WriteLine();
         }
 
-        int sum = 0;
+        // Modify one grade manually
 
-        for (int i = 0; i < arr.Length; i++)
+        grades[0, 0] = 100;
+
+        Console.WriteLine("\nAfter Modifying One Grade:");
+
+        for (int i = 0; i < 3; i++)
         {
-            sum += arr[i];
+            for (int j = 0; j < 3; j++)
+            {
+                Console.Write(grades[i, j] + "\t");
+            }
+
+            Console.WriteLine();
         }
 
-        Array.Sort(arr);
+        // Part 7: String Comparison
 
-        Console.WriteLine("Sum: " + sum);
-        Console.WriteLine("Min: " + arr[0]);
-        Console.WriteLine("Max: " + arr[arr.Length - 1]);
+        Console.Write("\nEnter admin password: ");
 
-        Console.Write("Sorted array: ");
+        string password = Console.ReadLine();
 
-        for (int i = 0; i < arr.Length; i++)
+        if (password == "ADMIN123")
         {
-            Console.Write(arr[i] + " ");
+            Console.WriteLine("Access Granted");
         }
-
-        double average = (double)sum / arr.Length;
-
-        Console.WriteLine();
-        Console.WriteLine("Average: " + average);
+        else
+        {
+            Console.WriteLine("Access Denied");
+        }
     }
 }
