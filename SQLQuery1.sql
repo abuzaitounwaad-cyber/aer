@@ -1,99 +1,137 @@
-USE FoodDeliveryDB;
+ USE LibraryDB;
 GO
 
- 
--- 1. Insert Restaurants
-USE FoodDeliveryDB;
-GO
+-- 1. Categories
+CREATE TABLE Categories (
+    ID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Description VARCHAR(255)
+);
 
-INSERT INTO dbo.Restaurants
-(RestaurantName, Address, Phone)
+INSERT INTO Categories (ID, Name, Description)
 VALUES
-('Pizza House', 'Irbid', '0791111111'),
-('Burger King', 'Amman', '0792222222'),
-('Chicken House', 'Irbid', '0793333333');
-GO
+(1, 'Fiction', 'Fictional stories'),
+(2, 'Science Fiction', 'Science and future stories'),
+(3, 'Technology', 'Technology and programming'),
+(4, 'History', 'Historical books'),
+(5, 'Education', 'Educational books');
 
-SELECT * FROM dbo.Restaurants;
- 
+-- 2. Books
+CREATE TABLE Books (
+    ID INT PRIMARY KEY,
+    Title VARCHAR(150),
+    Author VARCHAR(100),
+    Genre VARCHAR(100),
+    PublicationYear INT,
+    AvailabilityStatus VARCHAR(30),
+    CategoryID INT,
+    FOREIGN KEY (CategoryID) REFERENCES Categories(ID)
+);
 
--- 2. Insert Customers
-
- USE FoodDeliveryDB;
-GO
-
-INSERT INTO dbo.Customers
-(CustomerName, Email, Phone)
+INSERT INTO Books
+(ID, Title, Author, Genre, PublicationYear, AvailabilityStatus, CategoryID)
 VALUES
-('Ahmad Ali', 'ahmad@gmail.com', '0781111111'),
-('Sara Mohammad', 'sara@gmail.com', '0782222222'),
-('Omar Khaled', 'omar@gmail.com', '0783333333');
-GO
+(1, 'SQL for Beginners', 'John Smith', 'Database', 2022, 'Available', 3),
+(2, 'C# Programming', 'David Brown', 'Programming', 2023, 'Available', 3),
+(3, 'Database Fundamentals', 'Sara White', 'Database', 2021, 'Available', 5),
+(4, 'The Lost World', 'Arthur Conan Doyle', 'Adventure', 2020, 'Available', 2),
+(5, 'World History', 'James Wilson', 'History', 2019, 'Available', 4);
+-- 3. Members
+CREATE TABLE Members (
+    ID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    ContactInformation VARCHAR(30),
+    MembershipType VARCHAR(30),
+    RegistrationDate DATE
+);
 
-SELECT * FROM dbo.Customers;
-
--- 3. Insert MenuItems
-  USE FoodDeliveryDB;
-GO
-INSERT INTO dbo.MenuItems
-(ItemName, Price, RestaurantID)
+INSERT INTO Members
+(ID, Name, ContactInformation, MembershipType, RegistrationDate)
 VALUES
-('Margherita Pizza', 8.50, 1),
-('Pepperoni Pizza', 10.00, 1),
-('Cheese Burger', 6.00, 2),
-('Chicken Burger', 7.50, 2),
-('Fried Chicken', 9.00, 6);
+(1, 'Ahmed', '0791111111', 'Student', '2025-01-01'),
+(2, 'Sara', '0792222222', 'Teacher', '2024-01-05'),
+(3, 'Lina', '0793333333', 'Student', '2025-02-10'),
+(4, 'Khaled', '0794444444', 'Visitor', '2024-06-15'),
+(5, 'Noor', '0795555555', 'Student', '2025-03-20');
+-- 4. LibraryStaff
+CREATE TABLE LibraryStaff (
+    ID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    ContactInformation VARCHAR(30),
+    AssignedSection VARCHAR(100),
+    EmploymentDate DATE
+);
 
-GO
-
-SELECT * FROM dbo.MenuItems;
-
- 
- 
-   
--- 4. Insert Orders
-
-  INSERT INTO dbo.Orders
-(OrderDate, OrderStatus, CustomerID, RestaurantID)
+INSERT INTO LibraryStaff
+(ID, Name, ContactInformation, AssignedSection, EmploymentDate)
 VALUES
-('2026-12-01', 'Delivered', 1, 1),
-('2026-12-02', 'Pending', 2, 5),
-('2026-12-03', 'Delivered', 3, 6),
-('2026-12-04', 'Pending', 4, 1);
+(1, 'Mona', '0781111111', 'Technology', '2020-01-10'),
+(2, 'Huda', '0782222222', 'History', '2021-03-15'),
+(3, 'Omar', '0783333333', 'Education', '2022-05-20'),
+(4, 'Ali', '0784444444', 'Fiction', '2023-02-01'),
+(5, 'Rana', '0785555555', 'Science', '2024-04-10');
+-- 5. MemberBook
+CREATE TABLE MemberBook (
+    ID INT PRIMARY KEY,
+    MemberID INT,
+    BookID INT,
+    BorrowingDate DATE,
+    DueDate DATE,
+    ReturnDate DATE,
+    FOREIGN KEY (MemberID) REFERENCES Members(ID),
+    FOREIGN KEY (BookID) REFERENCES Books(ID)
+);
 
-GO
-
-SELECT * FROM dbo.Orders;INSERT INTO dbo.Orders
-(OrderDate, OrderStatus, CustomerID, RestaurantID)
+INSERT INTO MemberBook
+(ID, MemberID, BookID, BorrowingDate, DueDate, ReturnDate)
 VALUES
-('2026-12-01', 'Delivered', 1, 1),
-('2026-12-02', 'Pending', 2, 5),
-('2026-12-03', 'Delivered', 3, 6),
-('2026-12-04', 'Pending', 4, 1);
+(1, 1, 1, '2024-01-02', '2024-01-09', '2024-01-12'),
+(2, 2, 1, '2024-01-05', '2024-01-12', '2024-01-10'),
+(3, 3, 1, '2024-01-08', '2024-01-15', '2024-01-15'),
+(4, 4, 1, '2024-01-10', '2024-01-17', NULL),
+(5, 1, 2, '2024-02-01', '2024-02-08', '2024-02-07'),
+(6, 2, 2, '2024-03-01', '2024-03-08', NULL),
+(7, 3, 3, '2025-01-01', '2025-01-08', '2025-01-07'),
+(8, 4, 4, '2025-02-01', '2025-02-08', NULL),
+(9, 5, 5, '2025-03-01', '2025-03-08', '2025-03-10');
+-- 6. Reservations
+CREATE TABLE Reservations (
+    ID INT PRIMARY KEY,
+    MemberID INT,
+    BookID INT,
+    ReservationDate DATE,
+    Status VARCHAR(30),
+    FOREIGN KEY (MemberID) REFERENCES Members(ID),
+    FOREIGN KEY (BookID) REFERENCES Books(ID)
+);
 
-GO
-
-SELECT * FROM dbo.Orders;
-
--- 5. Insert OrderDetails
-INSERT INTO OrderDetails
-(OrderID, MenuItemID, Quantity, Price)
+INSERT INTO Reservations
+(ID, MemberID, BookID, ReservationDate, Status)
 VALUES
-(1, 1, 2, 5.00),
-(1, 2, 1, 7.00),
-(2, 3, 2, 4.00),
-(3, 1, 1, 5.00);
- select*
- from orderDetails;
-(OrderID, MenuItemID, Quantity, Price)
+(1, 1, 2, '2025-01-01', 'Pending'),
+(2, 2, 3, '2025-01-02', 'Completed'),
+(3, 3, 1, '2025-01-03', 'Cancelled'),
+(4, 4, 4, '2025-01-04', 'Pending'),
+(5, 5, 5, '2025-01-05', 'Completed');
+-- 7. FinancialFines
+CREATE TABLE FinancialFines (
+    ID INT PRIMARY KEY,
+    MemberID INT,
+    Amount DECIMAL(10,2),
+    PaymentStatus VARCHAR(20),
+    FOREIGN KEY (MemberID) REFERENCES Members(ID)
+);
+
+INSERT INTO FinancialFines
+(ID, MemberID, Amount, PaymentStatus)
 VALUES
-(1, 1, 2, 8.50),
-(1, 2, 1, 10.00),
-(2, 3, 2, 6.00),
-(3, 4, 1, 7.50),
-(4, 5, 2, 9.00);
+(1, 1, 5.00, 'Paid'),
+(2, 2, 3.00, 'Unpaid'),
+(3, 3, 7.50, 'Paid'),
+(4, 4, 2.00, 'Unpaid'),
+(5, 5, 4.00, 'Paid');
 
-GO
 
-SELECT * 
-FROM OrderDetails;
+
+
+
